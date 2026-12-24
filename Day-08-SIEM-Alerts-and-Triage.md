@@ -1,8 +1,13 @@
 # Day 08 - SIEM Alerts and Triage
 
 **Name:** Nicholas Osazuwa Okunwe
+
 **Role:** SOC Analyst L1
+
 **Focus:** Alert Triage
+
+## Objective
+Learn how to triage SIEM alerts fast, set the right severity, and decide what to close or escalate.
 
 ## What is a SIEM?
 SIEM collects logs from computers, servers, firewall, and antivirus in one place. It creates alerts when it sees bad activity. Examples: Splunk, Microsoft Sentinel, QRadar.
@@ -11,32 +16,39 @@ SIEM collects logs from computers, servers, firewall, and antivirus in one place
 Triage is checking an alert fast to decide: is it real danger, or false alarm? And how urgent is it?
 
 ## True Positive and False Positive
-- True Positive: alert is real, attack is happening
-- False Positive: alert is wrong, normal activity looks bad
-- Benign True Positive: activity is real but allowed, like IT admin work
+- **True Positive:** Alert is real, attack is happening
+- **False Positive:** Alert is wrong, normal activity looks bad
+- **Benign True Positive:** Activity really happened but it was authorised, for example an IT admin running a scan
+
+## The 5 Triage Questions
+1. **Who:** Which user or device?
+2. **What:** What activity triggered the alert?
+3. **When:** What time, and is that normal for this user?
+4. **Where:** Source IP, location, and destination
+5. **So what:** Is there evidence of harm, or a business reason?
 
 ## Severity Levels
-- Critical: ransomware, successful attack, data stolen
-- High: malware found, successful login after brute force
-- Medium: many failed logins, phishing email received
-- Low: one failed login, blocked website
+- **Critical:** Active compromise, ransomware, data theft in progress
+- **High:** Likely compromise, successful suspicious login
+- **Medium:** Suspicious activity, no confirmed harm yet
+- **Low:** Policy violation or weak signal, monitor
+- **Informational:** Normal activity, close with notes
 
-## My Triage Steps as L1
-1. Read the alert name, time, user, and computer
-2. Check source IP, destination IP, and file hash
-3. Check VirusTotal and AbuseIPDB
-4. Search SIEM for same user, IP, or hash on other computers
-5. Decide true positive or false positive
-6. Close with notes, or escalate to L2
+## Practice Scenario: Morning Alert Queue
+Four alerts arrive at the same time. Triage order:
 
-## Example
-SIEM alert: "Malware detected on PC-104". Antivirus already removed the file. I check the hash on VirusTotal, it is malicious, but no other computer has it. I document and monitor. If file is still running, I escalate fast.
+1. **Ransomware behaviour on a finance PC:** Critical. Escalate to L2 immediately and isolate the device.
+2. **Successful login from a foreign country:** High. Verify with the user and check account activity.
+3. **User clicked a phishing link:** Medium. Check for credential entry and search other recipients.
+4. **IT admin ran a vulnerability scan:** Benign true positive. Confirm the approved scan window, document, and close.
 
-## L1 Action
-1. Do not close an alert without checking
-2. Write what you checked in the ticket
-3. If not sure, escalate, do not guess
-4. Follow SLA time for your severity level
+### Decision
+Work by severity and evidence of harm, not by arrival order. Document why each alert got its priority.
+
+## Key Metrics
+- **MTTD:** Mean Time to Detect, how fast the SOC spots the threat
+- **MTTR:** Mean Time to Respond, how fast the SOC acts on it
+- **SLA:** The agreed time limit to triage and escalate by severity
 
 ## Key Lesson
-L1 job is not to fix everything. L1 job is to triage correctly and escalate the real danger fast.
+Good triage is not closing alerts fast. It is closing the right alerts, escalating the dangerous ones, and writing notes another analyst can trust.
