@@ -24,8 +24,8 @@ Welcome to my Security Operations Centre (SOC) portfolio. This repository docume
 
 ## 10-Day Lab Series
 - **Day 01:** SOC Fundamentals
-- **Day 02:** Core SOC Concepts
-- **Day 03:** Security Tools and Logs
+- **Day 02:** SIEM Alert Triage Lab Hands - On Investigation
+- **Day 03:** Log Analysis, Windows Event Logs
 - **Day 04:** Phishing Email Analysis Lab
 - **Day 05:** Malware and VirusTotal Lab
 - **Day 06:** Phishing Email Investigation, Headers and Ticket Writing
