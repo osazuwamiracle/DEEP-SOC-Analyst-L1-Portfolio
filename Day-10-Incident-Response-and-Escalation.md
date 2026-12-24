@@ -1,54 +1,57 @@
-# Day 10 - Incident Response and Escalation
+# Day 10 - Incident Response Basics
 
 **Name:** Nicholas Osazuwa Okunwe
+
 **Role:** SOC Analyst L1
+
 **Focus:** Incident Response
 
+## Objective
+Understand the incident response lifecycle and the L1 analyst's role during a security incident.
+
 ## What is Incident Response?
-Incident Response is the step by step action taken when a real attack or security problem happens.
+Incident Response is the organised process a team follows when a security incident happens, from detection to recovery and lessons learned.
 
-## Incident Response Steps
-1. Preparation: tools, playbooks, and training ready before attack
-2. Identification: confirm alert is a real incident
-3. Containment: stop it from spreading, like isolate computer
-4. Eradication: remove malware and attacker access
-5. Recovery: restore computer and user account safely
-6. Lessons Learned: write what happened and how to stop it next time
+## Incident Response Lifecycle
+1. **Preparation:** Tools, playbooks, and training ready before an incident
+2. **Detection and Analysis:** Spot the incident and confirm it is real
+3. **Containment:** Stop the damage from spreading
+4. **Eradication:** Remove the attacker and malware completely
+5. **Recovery:** Restore systems and return to normal work
+6. **Lessons Learned:** Review what happened and improve
 
-## What L1 Does
-- Identify and triage the alert
-- Collect evidence: user, computer, IP, hash, time
-- Contain if playbook allows, like isolate host
-- Escalate to L2 with clear notes
-- Update the ticket until closure
+## The L1 Role During an Incident
+- Detect and triage the first alert
+- Gather evidence: user, device, IP, time, and logs
+- Escalate early with clear notes, do not wait for perfect information
+- Follow the playbook and L2 instructions
+- Keep the ticket updated with every action and time
+- Do not delete evidence or reboot devices unless instructed
 
-## When to Escalate Fast
-- Ransomware or files being locked
-- Successful login after brute force
-- Malware still running, not removed
-- Data being sent to bad IP
-- Many computers with same alert
-- Manager or VIP account compromised
+## Containment Examples
+- Isolate an infected workstation from the network
+- Disable or lock a compromised user account
+- Block a malicious IP, domain, or file hash
+- Force a password reset and revoke sessions
 
-## Good Escalation Note
-Alert: Malware Trojan on PC-104, user john.smith
-Time: 10:15 AM
-Hash checked on VirusTotal: 45/70 malicious
-Action taken: Host isolated, user informed
-Request: L2 please investigate and eradicate
+## Practice Scenario: Ransomware Alert
+EDR alert: A finance workstation is encrypting files rapidly at 9:03 AM.
 
-## Example
-Antivirus finds ransomware on one computer. I do not wait. I isolate the computer from network, note time and user, and escalate to L2 and my lead immediately. Fast containment saves other computers.
+- **9:03:** Alert received, L1 starts triage
+- **9:05:** Confirmed mass file encryption and a ransom note file
+- **9:06:** Escalated to L2 as Critical with device, user, and timeline
+- **9:08:** On L2 instruction, device isolated from the network
+- **9:15:** Searched for the same file hash and behaviour on other devices, none found
+- **Later:** L2 and L3 handle eradication, recovery from backups, and root cause
 
-## L1 Action
-1. Stay calm and follow the playbook
-2. Contain first, investigate second
-3. Never delete evidence
-4. Escalate with facts, not fear
-5. Document every step with time
+### Decision
+Confirmed incident. Fast escalation and isolation stopped it spreading to shared drives and other devices.
+
+## Evidence Handling Rules
+- Record times accurately, they build the incident timeline
+- Screenshot alerts and save log exports
+- Note every action you took and who approved it
+- Never pay ransom or contact the attacker
 
 ## Key Lesson
-In incident response, speed matters. Isolate fast, escalate clearly, document everything.
-
-## 10 Day Milestone
-Day 01 to Day 10 complete. I can triage phishing, malware, brute force, SIEM alerts, and network logs as SOC Analyst L1.
+In incident response, speed and communication beat perfection. An L1 who escalates in 3 minutes with clear evidence saves the company more than one who investigates alone for an hour.
