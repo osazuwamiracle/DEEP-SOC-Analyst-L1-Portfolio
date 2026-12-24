@@ -1,8 +1,13 @@
-# Day 04 - Phishing Email Analysis
+# Day 04 - Phishing Email Analysis Lab
 
 **Name:** Nicholas Osazuwa Okunwe
+
 **Role:** SOC Analyst L1
+
 **Focus:** Phishing Investigation
+
+## Objective
+Learn how to analyse a reported phishing email and decide whether to close or escalate it.
 
 ## What is Phishing?
 Phishing is a fake email or message that tricks a user to click a bad link, open a bad attachment, or give their password.
@@ -10,34 +15,40 @@ Phishing is a fake email or message that tricks a user to click a bad link, open
 ## Signs of a Phishing Email
 - Sender email does not match the real company
 - Urgent language like "Act now" or "Account will be closed"
-- Bad grammar and spelling
-- Link address is different from the text shown
-- Unexpected attachment
-- Asking for password or bank details
+- Unexpected attachment or link
+- Poor spelling and grammar
+- Request for password or payment
 
-## What I Check as L1
-1. Sender name and sender email address
-2. Reply-To address
-3. Subject line
-4. Links in the email, without clicking them
-5. Attachment name and file type
-6. Email headers if available
-7. Did the user click or enter password?
+## What an L1 Analyst Checks
+1. Sender address and reply-to address
+2. Email headers, including SPF, DKIM, and DMARC results
+3. Links in the email, without clicking them
+4. Attachment name, type, and file hash
+5. Whether other users received the same email
+6. Whether the user clicked the link or opened the attachment
 
-## Tools for Checking
-- VirusTotal for links and files
-- URLScan for suspicious links
-- Email header analyzer
+## Practice Scenario: Fake Password Reset Email
+A user reported an email with the subject "Urgent: Your password expires today."
 
-## Example
-Email from "support@micros0ft-login.com" asking user to verify password urgently. Sender domain is fake, link is suspicious. This is phishing. Report, block sender, and escalate to L2.
+- Sender: it-support@micros0ft-login.example
+- Link: A shortened URL leading to a fake login page
+- Attachment: None
+- User action: Reported the email, did not click
 
-## L1 Action
-1. Do not click links or open attachments
-2. Report the email to SOC
-3. Check if other users received it
-4. If user clicked, escalate immediately
-5. Document everything in the ticket
+### Investigation
+- Confirmed the sender domain was not the real company domain
+- Checked the email headers and authentication results
+- Searched for the same sender across other mailboxes
+- Confirmed the reporting user did not enter any credentials
+
+### Decision
+Confirmed phishing. No account compromise from this user, but the email must be removed from other mailboxes.
+
+### Recommended Actions
+- Block the sender domain
+- Search and purge the email from all mailboxes
+- Block the phishing URL
+- Remind users to report suspicious emails
 
 ## Key Lesson
-Check the sender, link, and urgency first. One phishing click can lead to account takeover.
+Do not click first and investigate later. Check the sender, headers, links, and user action, then document the evidence.
