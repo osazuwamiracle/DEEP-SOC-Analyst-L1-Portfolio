@@ -1,52 +1,70 @@
-# Day 09 - Network Traffic and Firewall Logs
+# Day 09 - Network Traffic Analysis
 
 **Name:** Nicholas Osazuwa Okunwe
+
 **Role:** SOC Analyst L1
-**Focus:** Network Investigation
 
-## What is a Firewall?
-A firewall controls network traffic. It allows good traffic and blocks bad traffic based on rules.
+**Focus:** Network Traffic Investigation
 
-## Important Ports
-- 22: SSH, remote login to Linux
-- 53: DNS, website name lookup
-- 80: HTTP, website not secure
-- 443: HTTPS, website secure
-- 3389: RDP, remote desktop to Windows
-- 445: SMB, file sharing, often attacked
+## Objective
+Learn how to spot suspicious network traffic using IP addresses, ports, and traffic patterns.
 
-## Firewall Log Fields
-- Source IP: where traffic came from
-- Destination IP: where traffic is going
-- Source and destination port
-- Action: Allow or Deny / Block
-- Time and bytes sent
+## Key Network Terms
+- **IP Address:** The address of a device on the network
+- **Port:** The door a service uses, for example 443 for HTTPS
+- **Protocol:** The language devices use, for example TCP, UDP, DNS, HTTP
+- **Firewall:** Controls traffic entering and leaving the network
+- **DNS:** Translates domain names like example.com into IP addresses
 
-## Suspicious Network Signs
-- Computer talking to a bad IP in another country
-- Large data upload at night, possible data theft
-- Same small connection every 60 seconds, possible malware beaconing
-- Port scanning: one IP trying many ports
-- Traffic on strange ports like 4444
+## Common Ports an L1 Should Know
+- **22:** SSH, remote access
+- **53:** DNS
+- **80:** HTTP, unencrypted web
+- **443:** HTTPS, encrypted web
+- **3389:** RDP, Windows remote desktop
+- **445:** SMB, Windows file sharing
 
-## What I Check as L1
-1. Source computer and user
-2. Destination IP and country
-3. Port and action, allow or deny
-4. Check destination IP on VirusTotal and AbuseIPDB
-5. How much data was sent?
-6. Are other computers talking to same IP?
+## Signs of Suspicious Traffic
+- Large data upload to an unknown external IP
+- Connection to a known malicious IP or domain
+- Beaconing: a device contacting the same external server at regular intervals
+- Port scanning: one device trying many ports on many systems
+- Traffic on unusual ports, for example DNS traffic to a strange server
+- Activity at odd hours from a device that should be idle
 
-## Example
-PC-207 sends data to an unknown IP on port 4444 every minute. VirusTotal says IP is malicious. This looks like malware command and control. Isolate and escalate.
+## What an L1 Analyst Checks
+1. Source device and user
+2. Destination IP and domain, and their reputation
+3. Port and protocol, do they match the expected service?
+4. Amount of data sent and received
+5. How long the connection lasted and how often it repeats
+6. Whether other devices contact the same destination
 
-## L1 Action
-1. Note source, destination, port, and time
-2. Check IP reputation
-3. Search SIEM for same destination IP
-4. If allowed to bad IP, escalate fast
-5. If blocked by firewall, document and monitor
-6. Document everything in the ticket
+## Practice Scenario: Beaconing to Unknown Server
+Firewall alert: A workstation contacts the same external IP every 60 seconds, sending small packets, for 6 hours.
+
+- Destination IP: No known business service, poor reputation
+- Port: 443, but the traffic pattern is not normal web browsing
+- User activity: User was not working during most of the period
+- Other devices: Only this workstation contacts that IP
+
+### Investigation
+- Confirmed the regular 60 second interval, a classic beaconing pattern
+- Checked the destination reputation, flagged in threat intelligence
+- Identified the process on the device making the connection
+- Searched for the same destination across the whole network
+
+### Decision
+Likely malware command and control traffic. Escalate to L2 and recommend isolating the workstation.
+
+### Recommended Actions
+- Isolate the affected device
+- Block the destination IP at the firewall
+- Hunt for the same destination on other devices
+- Preserve logs for L2 investigation
+
+## False Positive Example
+A software update server contacted every hour by many devices at once, with a good reputation and a known vendor domain. Document and close.
 
 ## Key Lesson
-Blocked traffic is good news. Allowed traffic to a bad IP is the real danger.
+Normal traffic has a business reason and a human pattern. Regular, small, nonstop connections to a stranger is a machine talking to its controller.
